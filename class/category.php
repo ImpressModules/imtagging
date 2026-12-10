@@ -33,6 +33,9 @@ class ImtaggingCategory extends icms_ipf_seo_Object {
 			'name' => 'parentcategory'));
 
 		$this->initiateSEO();
+		// Keywords are plain text: as a TXTAREA the HTMLPurifier marker is appended on every save
+		$this->setType('meta_keywords', XOBJ_DTYPE_TXTBOX);
+		$this->vars['meta_keywords']['maxlength'] = 255;
 	}
 
 	/**
