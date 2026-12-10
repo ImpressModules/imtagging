@@ -47,3 +47,4 @@ define("_MI_IMTAGGING_CACHE_DEFAULT", "Default cache time (seconds)");
 define("_MI_IMTAGGING_CACHE_DEFAULTDSC", "Cache time for modules that have no cache and no line in the list above. 0 = no caching.");
 define("_MI_IMTAGGING_CATEGORYMENU", "Category menu");
 define("_MI_IMTAGGING_CATEGORYMENUDSC", "Category menu; each link lists the items of all modules with that category.");
+define("_MI_IMTAGGING_CLEAR_CACHE", "Clear cache");
