@@ -46,3 +46,4 @@ define("_CO_IMTAGGING_TAG_TAG_UID", "Creator");
 define("_CO_IMTAGGING_TAG_TAG_UID_DSC", "");
 define("_CO_IMTAGGING_TAG_TAG_CANCOMMENT", "Can comment ?");
 define("_CO_IMTAGGING_TAG_TAG_CANCOMMENT_DSC", "");
+define("_CO_IMTAGGING_CATEGORIES", "Categories");

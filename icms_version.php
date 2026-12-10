@@ -66,26 +66,17 @@ $modversion['search'] = array (
   'func' => "imtagging_search");
 
 /** Menu information */
-$modversion['hasMain'] = 0;
+$modversion['hasMain'] = 1;
 
 /** Blocks information */
 $modversion['blocks'][1] = array(
-  'file' => 'tag_recent.php',
-  'name' => _MI_IMTAGGING_TAGRECENT,
-  'description' => _MI_IMTAGGING_TAGRECENTDSC,
-  'show_func' => 'imtagging_tag_recent_show',
-  'edit_func' => 'imtagging_tag_recent_edit',
-  'options' => '5',
-  'template' => 'imtagging_tag_recent.html');
-
-$modversion['blocks'][] = array(
-  'file' => 'tag_by_month.php',
-  'name' => _MI_IMTAGGING_TAGBYMONTH,
-  'description' => _MI_IMTAGGING_TAGBYMONTHDSC,
-  'show_func' => 'imtagging_tag_by_month_show',
-  'edit_func' => 'imtagging_tag_by_month_edit',
-  'options' => '',
-  'template' => 'imtagging_tag_by_month.html');
+  'file' => 'category_menu.php',
+  'name' => _MI_IMTAGGING_CATEGORYMENU,
+  'description' => _MI_IMTAGGING_CATEGORYMENUDSC,
+  'show_func' => 'imtagging_category_menu_show',
+  'edit_func' => 'imtagging_category_menu_edit',
+  'options' => '2|0|1',
+  'template' => 'imtagging_category_menu.html');
 
 /** Templates information */
 $modversion['templates'][1] = array(
@@ -119,6 +110,10 @@ $modversion['templates'][] = array(
 $modversion['templates'][] = array(
   'file' => 'imtagging_tag.html',
   'description' => 'Tag page');
+
+$modversion['templates'][] = array(
+  'file' => 'imtagging_category.html',
+  'description' => 'Category page');
 
 $modversion['templates'][] = array(
   'file' => 'imtagging_persistable_singleview.html',

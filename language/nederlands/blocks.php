@@ -12,3 +12,6 @@
 if (!defined('ICMS_ROOT_PATH')) die('ICMS root path not defined');
 
 define('_MB_IMTAGGING_TAG_RECENT_LIMIT', 'Tag limiet: ');
+define('_MB_IMTAGGING_CATEGORY_MENU_DEPTH', 'Te tonen niveaus (1-3): ');
+define('_MB_IMTAGGING_CATEGORY_MENU_ROOT', 'Beginnen onder categorie-id (0 = alle): ');
+define('_MB_IMTAGGING_CATEGORY_MENU_HIDE_EMPTY', 'Categorieën zonder items verbergen: ');
