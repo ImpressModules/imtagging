@@ -45,3 +45,5 @@ define("_MI_IMTAGGING_CACHE_OVERRIDE", "Cache time per module");
 define("_MI_IMTAGGING_CACHE_OVERRIDEDSC", "Lists of tagged items keep the title and link of each item in a cache for as long as the module that manages the item caches its own pages (System preferences > Module cache). For modules without a cache of their own, enter one line per module as dirname=seconds, for example library=18000.");
 define("_MI_IMTAGGING_CACHE_DEFAULT", "Default cache time (seconds)");
 define("_MI_IMTAGGING_CACHE_DEFAULTDSC", "Cache time for modules that have no cache and no line in the list above. 0 = no caching.");
+define("_MI_IMTAGGING_CATEGORYMENU", "Category menu");
+define("_MI_IMTAGGING_CATEGORYMENUDSC", "Category menu; each link lists the items of all modules with that category.");

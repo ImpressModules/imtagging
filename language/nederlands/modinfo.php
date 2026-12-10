@@ -43,3 +43,5 @@ define('_MI_IMTAGGING_CACHE_OVERRIDE', 'Cachetijd per module');
 define('_MI_IMTAGGING_CACHE_OVERRIDEDSC', 'Lijsten met getagde items bewaren de titel en link van elk item in een cache, zolang als de module die het item beheert haar eigen pagina\'s cachet (Systeemvoorkeuren > Modulecache). Voor modules zonder eigen cache geeft u één regel per module op als dirname=seconden, bijvoorbeeld library=18000.');
 define('_MI_IMTAGGING_CACHE_DEFAULT', 'Standaard cachetijd (seconden)');
 define('_MI_IMTAGGING_CACHE_DEFAULTDSC', 'Cachetijd voor modules zonder cache en zonder regel in de lijst hierboven. 0 = niet cachen.');
+define('_MI_IMTAGGING_CATEGORYMENU', 'Categoriemenu');
+define('_MI_IMTAGGING_CATEGORYMENUDSC', 'Categoriemenu; elke link toont de items van alle modules met die categorie.');

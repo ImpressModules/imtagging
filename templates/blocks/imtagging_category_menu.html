@@ -1,0 +1,5 @@
+<div class="contentmenu">
+	<{foreach item=cat from=$block.menu}>
+	<a class="menuMain menuLevel<{$cat.depth}>" href="<{$cat.url}>" title="<{$cat.title|escape:'html':'UTF-8':false}>"><{$cat.title|escape:'html':'UTF-8':false}></a>
+	<{/foreach}>
+</div>
