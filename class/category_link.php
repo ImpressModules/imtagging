@@ -200,9 +200,18 @@ class ImtaggingCategory_linkHandler extends icms_ipf_Handler {
 		if (!$cids) {
 			return array();
 		}
+		// Prepared statement: the ids are bound, not concatenated into the SQL
+		$sql = 'SELECT DISTINCT category_link_mid AS mid, category_link_item AS item, category_link_iid AS iid FROM '
+			. $this->table . ' WHERE category_link_cid IN (' . implode(', ', array_fill(0, count($cids), '?')) . ')';
+		if (icms::$db instanceof PDO) {
+			$statement = icms::$db->prepare($sql);
+			$statement->execute($cids);
+			return $statement->fetchAll(PDO::FETCH_ASSOC);
+		}
+
+		// Legacy (non-PDO) database driver: ids are integers, so the criteria are safe
 		$criteria = new icms_db_criteria_Item('category_link_cid', '(' . implode(', ', $cids) . ')', 'IN');
-		$sql = 'SELECT DISTINCT category_link_mid AS mid, category_link_item AS item, category_link_iid AS iid FROM ' . $this->table;
-		$rows = $this->query($sql, $criteria);
+		$rows = $this->query('SELECT DISTINCT category_link_mid AS mid, category_link_item AS item, category_link_iid AS iid FROM ' . $this->table, $criteria);
 		return is_array($rows) ? $rows : array();
 	}
 
