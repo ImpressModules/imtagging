@@ -45,3 +45,4 @@ define('_MI_IMTAGGING_CACHE_DEFAULT', 'Standaard cachetijd (seconden)');
 define('_MI_IMTAGGING_CACHE_DEFAULTDSC', 'Cachetijd voor modules zonder cache en zonder regel in de lijst hierboven. 0 = niet cachen.');
 define('_MI_IMTAGGING_CATEGORYMENU', 'Categoriemenu');
 define('_MI_IMTAGGING_CATEGORYMENUDSC', 'Categoriemenu; elke link toont de items van alle modules met die categorie.');
+define('_MI_IMTAGGING_CLEAR_CACHE', 'Cache wissen');
