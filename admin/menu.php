@@ -17,6 +17,9 @@ $adminmenu[] = array(
 $adminmenu[] = array(
 	'title' => _MI_IMTAGGING_TAGS,
 	'link' => "admin/tag.php");
+$adminmenu[] = array(
+	'title' => _AM_IMTAGGING_CLEAR_CACHE,
+	'link' => "admin/clear_cache.php");
 
 if (isset(icms::$module)) {
 

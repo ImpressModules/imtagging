@@ -214,6 +214,10 @@ class ImtaggingCategory_linkHandler extends icms_ipf_Handler {
 		$moduleObj = icms_getModuleInfo($obj->handler->_moduleName);
 		$mid = $moduleObj->getVar("mid");
 
+		// the object changed: its cached details (title, URL) may be outdated too
+		include_once ICMS_MODULES_PATH . '/imtagging/include/functions.php';
+		imtagging_clear_cache($obj->handler->_moduleName, $obj->handler->_itemname);
+
 		$criteria = new icms_db_criteria_Compo();
 		$criteria->add(new icms_db_criteria_Item('category_link_mid', $mid));
 		$criteria->add(new icms_db_criteria_Item('category_link_item', $obj->handler->_itemname));

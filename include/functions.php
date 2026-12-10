@@ -114,14 +114,15 @@ function imtagging_resolve_links($rows) {
 }
 
 /**
- * Loads title, URL and visibility of objects of one module/item through the module's own handler.
+ * Loads title, URL and visibility of objects of one module/item through the module's own handler
+ * (no caching; see imtagging_fetch_item_details()).
  *
  * @param string $dirname module directory name
  * @param string $item item (object) name, for example "publication"
  * @param array $iids object ids
  * @return array iid => array('title', 'url', 'visible')
  */
-function imtagging_fetch_item_details($dirname, $item, $iids) {
+function imtagging_fetch_item_details_uncached($dirname, $item, $iids) {
 	$details = array();
 	foreach ($iids as $iid) {
 		$details[$iid] = array('title' => '', 'url' => '', 'visible' => false);
@@ -151,4 +152,133 @@ function imtagging_fetch_item_details($dirname, $item, $iids) {
 			'visible' => true);
 	}
 	return $details;
+}
+
+/**
+ * Cache time (seconds) for the object details of a module.
+ *
+ * Follows the cache time the module itself uses (Preferences > System > Module cache). Modules
+ * without a cache of their own can get one through the imtagging preferences: "cache_override"
+ * (one "dirname=seconds" per line) or "cache_default" for every other module. 0 = no caching.
+ *
+ * @param string $dirname module directory name
+ * @return int seconds
+ */
+function imtagging_cache_ttl($dirname) {
+	global $icmsConfig;
+	$module = icms::handler('icms_module')->getByDirname($dirname);
+	if (is_object($module) && !empty($icmsConfig['module_cache'][$module->getVar('mid')])) {
+		$ttl = (int) $icmsConfig['module_cache'][$module->getVar('mid')];
+		if ($ttl > 0) {
+			return $ttl;
+		}
+	}
+	$config = icms_getModuleConfig('imtagging');
+	if (!is_array($config)) {
+		return 0;
+	}
+	foreach (preg_split('/\R/', (string) ($config['cache_override'] ?? '')) as $line) {
+		$parts = explode('=', $line, 2);
+		if (count($parts) == 2 && trim($parts[0]) === $dirname && (int) trim($parts[1]) > 0) {
+			return (int) trim($parts[1]);
+		}
+	}
+	return max(0, (int) ($config['cache_default'] ?? 0));
+}
+
+/**
+ * Directory that holds the cached object details.
+ *
+ * @return string path
+ */
+function imtagging_cache_dir() {
+	return ICMS_CACHE_PATH . '/imtagging';
+}
+
+/**
+ * Cache file for one module/item and the groups of the current visitor (visibility depends on them).
+ *
+ * @param string $dirname module directory name
+ * @param string $item item name
+ * @return string path
+ */
+function imtagging_cache_file($dirname, $item) {
+	$groups = is_object(icms::$user) ? icms::$user->getGroups() : array(ICMS_GROUP_ANONYMOUS);
+	sort($groups);
+	return imtagging_cache_dir() . '/' . preg_replace('/[^a-z0-9_]/i', '', $dirname) . '__'
+		. preg_replace('/[^a-z0-9_]/i', '', $item) . '__' . md5(implode(',', $groups)) . '.json';
+}
+
+/**
+ * Title, URL and visibility of objects of one module/item, cached for the cache time of that module.
+ *
+ * Only the object details are cached (not which objects carry a category), so tag changes show
+ * immediately and details can be at most one cache time old. Missing or expired objects are loaded
+ * in one query through the handler of the module.
+ *
+ * @param string $dirname module directory name
+ * @param string $item item name
+ * @param array $iids object ids
+ * @return array iid => array('title', 'url', 'visible')
+ */
+function imtagging_fetch_item_details($dirname, $item, $iids) {
+	$ttl = imtagging_cache_ttl($dirname);
+	if ($ttl <= 0) {
+		return imtagging_fetch_item_details_uncached($dirname, $item, $iids);
+	}
+
+	$file = imtagging_cache_file($dirname, $item);
+	$now = time();
+	$cached = array();
+	if (is_file($file)) {
+		$data = json_decode((string) file_get_contents($file), true);
+		$cached = is_array($data) ? $data : array();
+	}
+
+	$details = array();
+	$missing = array();
+	foreach ($iids as $iid) {
+		if (isset($cached[$iid]) && ($now - (int) $cached[$iid]['at']) < $ttl) {
+			$details[$iid] = $cached[$iid];
+		} else {
+			$missing[] = $iid;
+		}
+	}
+
+	if ($missing) {
+		foreach (imtagging_fetch_item_details_uncached($dirname, $item, $missing) as $iid => $detail) {
+			$detail['at'] = $now;
+			$details[$iid] = $detail;
+			$cached[$iid] = $detail;
+		}
+		foreach ($cached as $iid => $detail) {
+			if (($now - (int) $detail['at']) >= $ttl) {
+				unset($cached[$iid]);
+			}
+		}
+		if (!is_dir(imtagging_cache_dir())) {
+			@mkdir(imtagging_cache_dir(), 0755, true);
+		}
+		@file_put_contents($file, json_encode($cached), LOCK_EX);
+	}
+	return $details;
+}
+
+/**
+ * Removes cached object details.
+ *
+ * @param string|null $dirname only this module (null = everything)
+ * @param string|null $item only this item of the module
+ */
+function imtagging_clear_cache($dirname = null, $item = null) {
+	$prefix = '';
+	if ($dirname !== null) {
+		$prefix = preg_replace('/[^a-z0-9_]/i', '', $dirname) . '__';
+		if ($item !== null) {
+			$prefix .= preg_replace('/[^a-z0-9_]/i', '', $item) . '__';
+		}
+	}
+	foreach ((array) glob(imtagging_cache_dir() . '/' . $prefix . '*.json') as $file) {
+		@unlink($file);
+	}
 }

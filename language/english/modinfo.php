@@ -41,3 +41,7 @@ define("_MI_IMTAGGING_GLOBAL_TAG_PUBLISHED_NOTIFY_SBJ", "[{X_SITENAME}] {X_MODUL
 if (!defined("_AM_IMTAGGING_CATEGORY_LINK")) {
 	define("_AM_IMTAGGING_CATEGORY_LINK", "Category link");
 }
+define("_MI_IMTAGGING_CACHE_OVERRIDE", "Cache time per module");
+define("_MI_IMTAGGING_CACHE_OVERRIDEDSC", "Lists of tagged items keep the title and link of each item in a cache for as long as the module that manages the item caches its own pages (System preferences > Module cache). For modules without a cache of their own, enter one line per module as dirname=seconds, for example library=18000.");
+define("_MI_IMTAGGING_CACHE_DEFAULT", "Default cache time (seconds)");
+define("_MI_IMTAGGING_CACHE_DEFAULTDSC", "Cache time for modules that have no cache and no line in the list above. 0 = no caching.");

@@ -151,6 +151,22 @@ $modversion['config'][] = array(
   'valuetype' => 'text',
   'default' => 5);
 
+$modversion['config'][] = array(
+  'name' => 'cache_override',
+  'title' => '_MI_IMTAGGING_CACHE_OVERRIDE',
+  'description' => '_MI_IMTAGGING_CACHE_OVERRIDEDSC',
+  'formtype' => 'textarea',
+  'valuetype' => 'text',
+  'default' => '');
+
+$modversion['config'][] = array(
+  'name' => 'cache_default',
+  'title' => '_MI_IMTAGGING_CACHE_DEFAULT',
+  'description' => '_MI_IMTAGGING_CACHE_DEFAULTDSC',
+  'formtype' => 'textbox',
+  'valuetype' => 'int',
+  'default' => 0);
+
 /** Comments information */
 $modversion['hasComments'] = 1;
 

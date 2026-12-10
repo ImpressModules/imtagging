@@ -51,3 +51,6 @@ define('_AM_IMTAGGING_TAG_MODIFIED', 'De tag is succesvol bijgewerkt.');
 define('_AM_IMTAGGING_TAG_CREATED', 'De tag is succesvol aangemaakt.');
 define('_AM_IMTAGGING_TAG_VIEW', 'Tag info');
 define('_AM_IMTAGGING_TAG_VIEW_DSC', 'Hier is de info over deze tag.');
+define('_AM_IMTAGGING_CLEAR_CACHE', 'Cache wissen');
+define('_AM_IMTAGGING_CLEAR_CACHE_INFO', 'Verwijdert de bewaarde titels en links van getagde items. Ze worden bij het volgende bezoek opnieuw opgebouwd.');
+define('_AM_IMTAGGING_CACHE_CLEARED', 'De cache werd gewist.');
