@@ -189,6 +189,23 @@ class ImtaggingCategory_linkHandler extends icms_ipf_Handler {
 		return $ret;
 	}
 
+	/**
+	 * Retrieve every object linked to one of the given categories, whichever module manages it.
+	 *
+	 * @param array $cids category ids (use imtagging_getCategoryIdsWithDescendants() to include children)
+	 * @return array rows with the keys mid, item and iid (each object once)
+	 */
+	function getLinksForCategories($cids) {
+		$cids = array_values(array_filter(array_map('intval', (array) $cids)));
+		if (!$cids) {
+			return array();
+		}
+		$criteria = new icms_db_criteria_Item('category_link_cid', '(' . implode(', ', $cids) . ')', 'IN');
+		$sql = 'SELECT DISTINCT category_link_mid AS mid, category_link_item AS item, category_link_iid AS iid FROM ' . $this->table;
+		$rows = $this->query($sql, $criteria);
+		return is_array($rows) ? $rows : array();
+	}
+
 	function deleteAllForObject(&$obj) {
 		/**
 		 *
