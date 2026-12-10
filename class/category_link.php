@@ -200,12 +200,13 @@ class ImtaggingCategory_linkHandler extends icms_ipf_Handler {
 		if (!$cids) {
 			return array();
 		}
-		// Prepared statement: the ids are bound, not concatenated into the SQL
-		$sql = 'SELECT DISTINCT category_link_mid AS mid, category_link_item AS item, category_link_iid AS iid FROM '
-			. $this->table . ' WHERE category_link_cid IN (' . implode(', ', array_fill(0, count($cids), '?')) . ')';
+		// Prepared statement with a fixed text: the ids are bound as one list, nothing is concatenated
+		// into the SQL except the table name (identifiers cannot be bound)
+		$sql = "SELECT DISTINCT category_link_mid AS mid, category_link_item AS item, category_link_iid AS iid
+			FROM {$this->table} WHERE FIND_IN_SET(category_link_cid, :cids)";
 		if (icms::$db instanceof PDO) {
 			$statement = icms::$db->prepare($sql);
-			$statement->execute($cids);
+			$statement->execute(array('cids' => implode(',', $cids)));
 			return $statement->fetchAll(PDO::FETCH_ASSOC);
 		}
 
