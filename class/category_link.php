@@ -189,6 +189,26 @@ class ImtaggingCategory_linkHandler extends icms_ipf_Handler {
 		return $ret;
 	}
 
+	/**
+	 * Retrieve every object linked to one of the given categories, whichever module manages it.
+	 *
+	 * @param array $cids category ids (use imtagging_getCategoryIdsWithDescendants() to include children)
+	 * @return array rows with the keys mid, item and iid (each object once)
+	 */
+	function getLinksForCategories($cids) {
+		$cids = array_values(array_filter(array_map('intval', (array) $cids)));
+		if (!$cids) {
+			return array();
+		}
+		// Prepared statement with a fixed text: the ids are bound as one list, nothing is concatenated
+		// into the SQL except the table name (identifiers cannot be bound)
+		$sql = "SELECT DISTINCT category_link_mid AS mid, category_link_item AS item, category_link_iid AS iid
+			FROM {$this->table} WHERE FIND_IN_SET(category_link_cid, :cids)";
+		$statement = icms::$db->prepare($sql);
+		$statement->execute(array('cids' => implode(',', $cids)));
+		return $statement->fetchAll(PDO::FETCH_ASSOC);
+	}
+
 	function deleteAllForObject(&$obj) {
 		/**
 		 *
@@ -196,6 +216,10 @@ class ImtaggingCategory_linkHandler extends icms_ipf_Handler {
 		 */
 		$moduleObj = icms_getModuleInfo($obj->handler->_moduleName);
 		$mid = $moduleObj->getVar("mid");
+
+		// the object changed: its cached details (title, URL) may be outdated too
+		include_once ICMS_MODULES_PATH . '/imtagging/include/functions.php';
+		imtagging_clear_cache($obj->handler->_moduleName, $obj->handler->_itemname);
 
 		$criteria = new icms_db_criteria_Compo();
 		$criteria->add(new icms_db_criteria_Item('category_link_mid', $mid));

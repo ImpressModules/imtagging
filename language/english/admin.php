@@ -56,3 +56,6 @@ define("_AM_IMTAGGING_TAG_MODIFIED", "The tag was successfully modified.");
 define("_AM_IMTAGGING_TAG_CREATED", "The tag has been successfully created.");
 define("_AM_IMTAGGING_TAG_VIEW", "Tag info");
 define("_AM_IMTAGGING_TAG_VIEW_DSC", "Here is the info about this tag.");
+define("_AM_IMTAGGING_CLEAR_CACHE", "Clear cache");
+define("_AM_IMTAGGING_CLEAR_CACHE_INFO", "Removes the cached titles and links of tagged items. They are rebuilt on the next visit.");
+define("_AM_IMTAGGING_CACHE_CLEARED", "The cache was cleared.");
