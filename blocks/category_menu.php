@@ -12,7 +12,7 @@
 if (!defined("ICMS_ROOT_PATH")) die("ICMS root path not defined");
 
 /**
- * Collects the categories below a parent, depth first, as a flat list with a depth number.
+ * Collects the categories below a parent, as a nested list: every entry holds its subcategories in 'children'.
  *
  * @param array $by_parent category objects grouped per parent id
  * @param int $parent parent id
@@ -20,7 +20,7 @@ if (!defined("ICMS_ROOT_PATH")) die("ICMS root path not defined");
  * @param int $max_depth deepest level to show
  * @param bool $hide_empty leave out categories without tagged objects
  * @param ImtaggingCategory_linkHandler $link_handler link handler
- * @return array list of array('title', 'url', 'depth', 'count')
+ * @return array list of array('title', 'url', 'depth', 'count', 'children')
  */
 function imtagging_category_menu_collect($by_parent, $parent, $depth, $max_depth, $hide_empty, $link_handler) {
 	$list = array();
@@ -29,14 +29,15 @@ function imtagging_category_menu_collect($by_parent, $parent, $depth, $max_depth
 		if ($hide_empty && $count == 0) {
 			continue;
 		}
+		$children = $depth < $max_depth
+			? imtagging_category_menu_collect($by_parent, $categoryObj->id(), $depth + 1, $max_depth, $hide_empty, $link_handler)
+			: array();
 		$list[] = array(
 			'title' => $categoryObj->getVar('category_title'),
 			'url' => $categoryObj->getItemLink(true),
 			'depth' => $depth,
-			'count' => $count);
-		if ($depth < $max_depth) {
-			$list = array_merge($list, imtagging_category_menu_collect($by_parent, $categoryObj->id(), $depth + 1, $max_depth, $hide_empty, $link_handler));
-		}
+			'count' => $count,
+			'children' => $children);
 	}
 	return $list;
 }
