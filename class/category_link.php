@@ -204,16 +204,9 @@ class ImtaggingCategory_linkHandler extends icms_ipf_Handler {
 		// into the SQL except the table name (identifiers cannot be bound)
 		$sql = "SELECT DISTINCT category_link_mid AS mid, category_link_item AS item, category_link_iid AS iid
 			FROM {$this->table} WHERE FIND_IN_SET(category_link_cid, :cids)";
-		if (icms::$db instanceof PDO) {
-			$statement = icms::$db->prepare($sql);
-			$statement->execute(array('cids' => implode(',', $cids)));
-			return $statement->fetchAll(PDO::FETCH_ASSOC);
-		}
-
-		// Legacy (non-PDO) database driver: ids are integers, so the criteria are safe
-		$criteria = new icms_db_criteria_Item('category_link_cid', '(' . implode(', ', $cids) . ')', 'IN');
-		$rows = $this->query('SELECT DISTINCT category_link_mid AS mid, category_link_item AS item, category_link_iid AS iid FROM ' . $this->table, $criteria);
-		return is_array($rows) ? $rows : array();
+		$statement = icms::$db->prepare($sql);
+		$statement->execute(array('cids' => implode(',', $cids)));
+		return $statement->fetchAll(PDO::FETCH_ASSOC);
 	}
 
 	function deleteAllForObject(&$obj) {
