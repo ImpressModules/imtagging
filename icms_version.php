@@ -66,7 +66,7 @@ $modversion['search'] = array (
   'func' => "imtagging_search");
 
 /** Menu information */
-$modversion['hasMain'] = 0;
+$modversion['hasMain'] = 1;
 
 /** Blocks information */
 $modversion['blocks'][1] = array(
@@ -119,6 +119,10 @@ $modversion['templates'][] = array(
 $modversion['templates'][] = array(
   'file' => 'imtagging_tag.html',
   'description' => 'Tag page');
+
+$modversion['templates'][] = array(
+  'file' => 'imtagging_category.html',
+  'description' => 'Category page');
 
 $modversion['templates'][] = array(
   'file' => 'imtagging_persistable_singleview.html',

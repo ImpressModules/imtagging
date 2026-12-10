@@ -1,0 +1,29 @@
+<{includeq file='db:imtagging_header.html'}>
+
+<div class="imtagging_category">
+	<h1><{$imtagging_category_title}></h1>
+	<{if $imtagging_category_description}>
+		<div class="imtagging_category_description"><{$imtagging_category_description}></div>
+	<{/if}>
+
+	<{if $imtagging_subcategories}>
+		<ul class="imtagging_subcategories">
+			<{foreach item=sub from=$imtagging_subcategories}>
+				<li><a href="<{$sub.url}>"><{$sub.title|escape:'html':'UTF-8':false}></a> <span class="imtagging_count">(<{$sub.count}>)</span></li>
+			<{/foreach}>
+		</ul>
+	<{/if}>
+
+	<{foreach item=group from=$imtagging_groups}>
+		<h2><{$group.name}></h2>
+		<ul class="imtagging_items">
+			<{foreach item=item from=$group.items}>
+				<li><a href="<{$item.url}>"><{$item.title|escape:'html':'UTF-8':false}></a></li>
+			<{/foreach}>
+		</ul>
+	<{/foreach}>
+
+	<{if $navbar}><div class="imtagging_navbar"><{$navbar}></div><{/if}>
+</div>
+
+<{includeq file='db:imtagging_footer.html'}>

@@ -43,4 +43,4 @@ define('_CO_IMTAGGING_TAG_TAG_CREATED_DATE', 'Aanmaak datum');
 define('_CO_IMTAGGING_TAG_TAG_CREATED_DATE_DSC', '');
 define('_CO_IMTAGGING_TAG_TAG_UID', 'Gemaakt door');
 define('_CO_IMTAGGING_TAG_TAG_UID_DSC', '');
-
+define('_CO_IMTAGGING_CATEGORIES', 'Categorieën');
